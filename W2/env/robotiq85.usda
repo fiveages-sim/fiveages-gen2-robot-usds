@@ -1,0 +1,79 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    doc = """FiveAges W2 + dual M6_CCS EE=robotiq85 smoke scene.
+
+Arm payloads already sticky Side=left|right, so the library gripper gets
+Side=left|right (left_gripper_joint / right_gripper_joint, left_hand_camera /
+right_hand_camera). Sensor=acepro2 on both wrists (RoboAPI Ace Pro 2 kit).
+"""
+    metersPerUnit = 1
+    upAxis = "Z"
+    timeCodesPerSecond = 60
+    startTimeCode = 0
+    endTimeCode = 1000000
+)
+
+def Xform "World"
+{
+    def "default_environment" (
+        prepend payload = @../../../../../../environment/fiveages_env/background/Grid/default_environment.usd@
+    )
+    {
+    }
+
+    def "FiveAges_W2" (
+        prepend payload = @../FiveAges_W2.usda@
+        variants = {
+            string ROS = "enable"
+        }
+    )
+    {
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0, 0, 0.07203023299171055)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        over "Left_Arm" (
+            variants = {
+                string EE = "robotiq85"
+            }
+        )
+        {
+            over "link7"
+            {
+                over "tcp"
+                {
+                    over "robotiq85" (
+                        variants = {
+                            string Sensor = "acepro2"
+                        }
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        over "Right_Arm" (
+            variants = {
+                string EE = "robotiq85"
+            }
+        )
+        {
+            over "link7"
+            {
+                over "tcp"
+                {
+                    over "robotiq85" (
+                        variants = {
+                            string Sensor = "acepro2"
+                        }
+                    )
+                    {
+                    }
+                }
+            }
+        }
+    }
+}
