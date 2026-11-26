@@ -24,8 +24,9 @@ def "FiveAges_W2"
         # 不可用。重测必须用任务真实姿态（如 [-1.3,-2.3,-0.5,0]）并同时监测底盘
         # 倾角/高度，确认机器人保持站立。
         bool physxArticulation:enabledSelfCollisions = 1
-        int physxArticulation:solverPositionIterationCount = 32
-        int physxArticulation:solverVelocityIterationCount = 1
+        # Align with FiveAges_W2.usda ArtRoot (64/4); was 32/1 and overrode root.
+        int physxArticulation:solverPositionIterationCount = 64
+        int physxArticulation:solverVelocityIterationCount = 4
     }
 
     over "joints"

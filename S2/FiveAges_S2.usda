@@ -126,7 +126,7 @@ def Xform "FiveAges_S2" (
         )
         float physxArticulation:sleepThreshold = 0.00005
         int physxArticulation:solverPositionIterationCount = 64
-        int physxArticulation:solverVelocityIterationCount = 5
+        int physxArticulation:solverVelocityIterationCount = 4
         float physxArticulation:stabilizationThreshold = 0.00001
     }
     variantSet "Physics" = {
