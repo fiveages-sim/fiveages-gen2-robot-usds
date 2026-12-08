@@ -183,7 +183,10 @@ def Xform "World"
                 over "ROS2ControlLaunch"
                 {
                     custom string inputs:arms
-                    custom token inputs:mode (
+                    # full_body fixed base + tcp EE frames:
+                    # fiveages_w2_description/config/ocs2/fixed_base_tcp.info
+                    custom string inputs:infoFile = "fixed_base_tcp"
+                    custom token inputs:mode = "full_body" (
                         allowedTokens = ["demo", "split_body", "full_body"]
                     )
                     custom bool state:configured
