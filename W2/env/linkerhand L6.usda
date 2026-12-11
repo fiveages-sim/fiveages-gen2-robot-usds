@@ -7,8 +7,8 @@
                 double radius = 5
             }
             dictionary Perspective = {
-                double3 position = (2.5295193846807242, 1.6862167289632526, 2.7876074400563224)
-                double3 target = (-4.167589945821211, -2.751323013049907, -1.9290632757647739)
+                double3 position = (1.8345371835847821, 1.2785996184715804, 1.2942610189037136)
+                double3 target = (-3.6332512089455893, -3.354911434736106, -0.01765390910432929)
             }
             dictionary Right = {
                 double3 position = (0, -5, 0)
@@ -21,7 +21,7 @@
             string boundCamera = "/OmniverseKit_Persp"
         }
         dictionary omni_layer = {
-            string authoring_layer = "./linkerhand%20L6.usda"
+            string authoring_layer = "./linkerhand L6.usda"
             dictionary locked = {
             }
             dictionary muteness = {
@@ -54,7 +54,7 @@ def Xform "World"
         prepend payload = @../FiveAges_W2.usda@
         variants = {
             string Chassis = "LinkhouS2_V2"
-            string ROS = "enable"
+            string ROS = "fiveages"
         }
     )
     {
@@ -117,6 +117,10 @@ def Xform "World"
         {
             over "link7"
             {
+                string isaac:nameOverride (
+                    displayName = "Name Override"
+                )
+
                 over "tcp"
                 {
                     over "Xhand1" (
@@ -161,6 +165,141 @@ def Xform "World"
                     over "script_node"
                     {
                         custom token inputs:scriptPath
+                    }
+                }
+
+                over "ROS_Odometry"
+                {
+                    over "ReadSimTime"
+                    {
+                        custom uint64 inputs:referenceTimeDenominator
+                        custom int64 inputs:referenceTimeNumerator
+                    }
+
+                    over "TFWorld2Odom"
+                    {
+                        custom string inputs:qosProfile
+                        custom uint64 inputs:queueSize
+                        custom string inputs:topicName
+                    }
+
+                    over "TFFootprint2Base"
+                    {
+                        custom string inputs:qosProfile
+                        custom uint64 inputs:queueSize
+                        custom quatd inputs:rotation
+                        custom string inputs:topicName
+                    }
+
+                    over "ComputeWorldChassis"
+                    {
+                        custom token[] outputs:childFrames
+                        custom token[] outputs:parentFrames
+                    }
+
+                    over "LatchWorld2Odom"
+                    {
+                        custom token inputs:scriptPath
+                    }
+
+                    over "TFOdom2Footprint"
+                    {
+                        custom string inputs:qosProfile
+                        custom uint64 inputs:queueSize
+                        custom string inputs:topicName
+                    }
+
+                    over "ComputeOdometry"
+                    {
+                        custom vector3d outputs:angularAcceleration
+                        custom vector3d outputs:globalLinearAcceleration
+                        custom vector3d outputs:globalLinearVelocity
+                        custom vector3d outputs:linearAcceleration
+                    }
+
+                    over "PublisherOdometry"
+                    {
+                        custom bool inputs:publishRawVelocities
+                        custom string inputs:qosProfile
+                        custom uint64 inputs:queueSize
+                    }
+                }
+            }
+        }
+
+        over "Graph"
+        {
+            over "ROS_Control"
+            {
+                over "ROS2ControlLaunch"
+                {
+                    custom string inputs:arms
+                    custom string inputs:infoFile
+                    custom token inputs:mode (
+                        allowedTokens = ["demo", "split_body", "full_body"]
+                    )
+                    custom bool state:configured
+                }
+            }
+
+            over "ROS_Clock"
+            {
+                over "ReadSimTime"
+                {
+                    custom uint64 inputs:referenceTimeDenominator
+                    custom int64 inputs:referenceTimeNumerator
+                }
+
+                over "OnPhysicsStep"
+                {
+                    custom double outputs:deltaSystemTime
+                }
+
+                over "PublishClock"
+                {
+                    custom string inputs:nodeNamespace
+                    custom string inputs:qosProfile
+                    custom uint64 inputs:queueSize
+                    custom string inputs:topicName
+                }
+            }
+
+            over "ROS_Navigation"
+            {
+                over "NavigationLaunch"
+                {
+                    custom token inputs:nav2Profile (
+                        allowedTokens = ["default", "map_only"]
+                    )
+                    custom rel inputs:targetPrim (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom string outputs:command
+                    custom string outputs:logPath
+                    custom bool state:configured
+                }
+            }
+        }
+
+        over "Head_V1"
+        {
+            over "head_link2"
+            {
+                over "head_camera"
+                {
+                    over "head_camera" (
+                        prepend apiSchemas = ["OmniRtxCameraAutoExposureAPI_1", "OmniRtxCameraExposureAPI_1"]
+                    )
+                    {
+                        float exposure:fStop = 5
+                        float exposure:responsivity = 1.1026709
+                        float exposure:time = 0.02
                     }
                 }
             }
@@ -215,7 +354,7 @@ def "Render" (
                 bool omni:rtx:scene:hydra:mdlMaterialWarmup = 1
                 rel orderedVars = </Render/Vars/LdrColor>
                 custom bool overrideClipRange = 0
-                uniform int2 resolution = (1246, 672)
+                uniform int2 resolution = (1120, 907)
             }
         }
     }
@@ -265,10 +404,10 @@ over "OmniverseKit_Persp" (
     float exposure:time = 0.02
     float focalLength = 18.147562
     float focusDistance = 400
-    custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -9.316115874554512)
-    float3 xformOp:rotateXYZ = (59.582874, -3.6258323e-13, 123.52866)
+    custom uniform vector3d omni:kit:centerOfInterest = (0, 0, -7.2861001478169385)
+    float3 xformOp:rotateXYZ = (79.62691, -4.2301378e-13, 130.2786)
     float3 xformOp:scale = (1, 1, 1)
-    double3 xformOp:translate = (2.5295193846807242, 1.6862167289632526, 2.7876074400563224)
+    double3 xformOp:translate = (1.8345371835847821, 1.2785996184715804, 1.2942610189037136)
     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
 }
 
