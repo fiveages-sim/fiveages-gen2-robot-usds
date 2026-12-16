@@ -279,6 +279,11 @@ def Xform "FiveAges_S2" (
         ) {
 
         }
+        "fiveages" (
+            prepend payload = @./payloads/ROS/fiveages.usda@
+        ) {
+
+        }
         "none" {
 
         }
