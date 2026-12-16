@@ -193,6 +193,15 @@ over "FiveAges_W2"
                 )
                 prepend uint inputs:execIn.connect = </FiveAges_W2/Graph/ROS_Navigation/OnPlaybackTick.outputs:tick>
                 custom bool inputs:enabled = 0
+                custom rel inputs:targetPrim = </FiveAges_W2> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
                 custom string inputs:map = ""
                 custom string inputs:paramsFile = ""
                 custom string inputs:robot = ""
@@ -215,6 +224,64 @@ over "FiveAges_W2"
                         bool isExecution = 1
                     }
                 )
+            }
+        }
+
+        # Bridges IsaacSurfaceGripper prims under /FiveAges_W2 to ROS 2
+        # {left|right}_suction_controller/target_command (idle no-op when none exist).
+        def OmniGraph "ROS_Suction"
+        {
+            token evaluationMode = "Automatic"
+            token evaluator:type = "execution"
+            token fabricCacheBacking = "StageWithoutHistory"
+            int2 fileFormatVersion = (1, 9)
+            token pipelineStage = "pipelineStageSimulation"
+
+            def OmniGraphNode "OnPlaybackTick"
+            {
+                token node:type = "omni.graph.action.OnPlaybackTick"
+                int node:typeVersion = 2
+                custom double outputs:deltaSeconds
+                custom double outputs:frame
+                custom uint outputs:tick (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom double outputs:time
+            }
+
+            def OmniGraphNode "SurfaceGripperBridge"
+            {
+                custom uint inputs:execIn (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                prepend uint inputs:execIn.connect = </FiveAges_W2/Graph/ROS_Suction/OnPlaybackTick.outputs:tick>
+                custom bool inputs:enabled = 1
+                custom rel inputs:targetPrim = </FiveAges_W2> (
+                    customData = {
+                        dictionary omni = {
+                            dictionary graph = {
+                                string relType = "target"
+                            }
+                        }
+                    }
+                )
+                custom string inputs:namespace = ""
+                custom string inputs:leftControllerName = "left_suction_controller"
+                custom string inputs:rightControllerName = "right_suction_controller"
+                custom string inputs:singleControllerName = "suction_controller"
+                custom bool inputs:publishStatus = 1
+                token node:type = "fasim.ros2.nodes.SurfaceGripperBridge"
+                int node:typeVersion = 1
+                custom uint outputs:execOut (
+                    customData = {
+                        bool isExecution = 1
+                    }
+                )
+                custom string outputs:discoveredGrippers = ""
             }
         }
     }
