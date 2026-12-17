@@ -41,7 +41,7 @@ over "FiveAges_S2"
             float drive:linear:physics:damping = 60000
             float drive:linear:physics:maxForce = 5000
             float drive:linear:physics:stiffness = 600000
-            float drive:linear:physics:targetPosition = 0
+            float drive:linear:physics:targetPosition = 0.19
             uniform token drive:linear:physics:type = "force"
             uniform token physics:axis = "Z"
             custom rel physics:body0

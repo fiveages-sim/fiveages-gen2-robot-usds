@@ -39,15 +39,13 @@ Generated from Composed Stage of root layer /home/fiveages/Documents/FaSim-Isaac
 def Xform "FiveAges_W2" (
     prepend references = @./payloads/base.usda@
     variants = {
-        string Arm_Left = "M6_CCS"
-        string Arm_Right = "M6_CCS"
         string Chassis = "LinkhouS2_V2"
         string Head = "v1"
         string Torso = "default"
         # No authored Physics default — VariantSwitcher selects physx/mujoco by engine.
         # Authored Physics=physx blocked Newton from loading mujoco mute layers.
         string ROS = "none"
-        # Product SKU == ros2 *_description stem (emit --robot uses this as-is).
+        # Robot SKU pins Arm_Left/Right and matches the ros2 *_description stem.
         string Robot = "fiveages_w2"
         string Sensor = "none"
         string Visual = "default"

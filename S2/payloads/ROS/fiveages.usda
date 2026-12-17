@@ -9,7 +9,9 @@ ArticulationRoot / targetPrim = /FiveAges_S2/root_joint. DOFs live under
 /FiveAges_S2/joints plus the Head_V1 / Left_Arm / Right_Arm mounts and torso,
 so the node expands the synth joint scope to /FiveAges_S2.
 
-inputs:robot = fiveages_s2, inputs:type empty (EE comes from the arm payload).
+inputs:robot empty -> node reads the USD Robot variant as emit --robot
+(fiveages_s2 | fiveages_s2r == description package stem).
+inputs:type empty (EE comes from the arm payload).
 
 mode = full_body. /clock is published from OnPhysicsStep, never from
 OnPlaybackTick.
@@ -68,7 +70,8 @@ over "FiveAges_S2"
                         }
                     }
                 )
-                custom string inputs:robot = "fiveages_s2"
+                # Empty: resolve from USD Robot variant.
+                custom string inputs:robot = ""
                 custom string inputs:type = ""
                 custom token inputs:mode = "full_body"
                 custom string inputs:profile = ""

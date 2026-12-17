@@ -39,12 +39,11 @@ Generated from Composed Stage of root layer /home/fiveages/libraries/FaSim-Isaac
 def Xform "FiveAges_S2" (
     prepend references = @./payloads/base.usda@
     variants = {
-        string Arm_Left = "M6_CCS"
-        string Arm_Right = "M6_CCS"
         string Head = "v1"
         string Physics = "physx"
         string ROS = "none"
-        string Robot = "none"
+        # Robot SKU pins Arm_Left/Right and matches the ros2 *_description stem.
+        string Robot = "fiveages_s2"
         string Sensor = "none"
         string Torso = "default"
         string Visual = "default"
@@ -78,7 +77,7 @@ def Xform "FiveAges_S2" (
     {
         over "lift_joint"
         {
-            float state:linear:physics:position = 0
+            float state:linear:physics:position = 0.19
             float state:linear:physics:velocity = 0
         }
 
@@ -167,8 +166,19 @@ def Xform "FiveAges_S2" (
         ) {
 
         }
+        # Legacy alias -> same as fiveages_s2 (Tianji M6_CCS).
         "robot" (
-            prepend payload = @./payloads/Robot/robot.usda@
+            prepend payload = @./payloads/Robot/fiveages_s2.usda@
+        ) {
+
+        }
+        "fiveages_s2" (
+            prepend payload = @./payloads/Robot/fiveages_s2.usda@
+        ) {
+
+        }
+        "fiveages_s2r" (
+            prepend payload = @./payloads/Robot/fiveages_s2r.usda@
         ) {
 
         }

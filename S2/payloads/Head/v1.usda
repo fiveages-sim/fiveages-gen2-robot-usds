@@ -41,7 +41,7 @@ def Xform "FiveAges_S2"
     {
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (-0.024197890481445938, 0, 1.2176810428500175)
+        double3 xformOp:translate = (-0.024197890481445938, 0, 1.4076810428500175)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
         over "root_joint" (
@@ -104,7 +104,7 @@ def Xform "FiveAges_S2"
 
         over "lift_joint"
         {
-            float state:linear:physics:position = 0
+            float state:linear:physics:position = 0.19
             float state:linear:physics:velocity = 0
         }
     }

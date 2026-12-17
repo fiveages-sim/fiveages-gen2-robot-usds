@@ -13,9 +13,10 @@ def Xform "FiveAges_S2"
         }
     )
     {
-        quatd xformOp:orient = (0.7071067811865476, 0.7071067811865475, 0, 0)
+        # AR5 mount matches URDF rpy=(pi/2, pi/2, 0).
+        quatd xformOp:orient = (0.5, 0.5, 0.5, -0.5)
         double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (-0.000698277974152, -0.062, 1.1905810460448264)
+        double3 xformOp:translate = (-0.000698277974152, -0.062, 1.3805810460448264)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
         over "root_joint" (
@@ -33,7 +34,7 @@ def Xform "FiveAges_S2"
                 rel physics:body1 = </FiveAges_S2/Right_Arm/base_link>
                 point3f physics:localPos0 = (0, -0.062, 0)
                 point3f physics:localPos1 = (0, 0, -1.013279e-9)
-                quatf physics:localRot0 = (0.70710677, 0.70710677, 0, 0)
+                quatf physics:localRot0 = (0.5, 0.5, 0.5, -0.5)
                 quatf physics:localRot1 = (1, 1.4901161e-8, 0, 0)
             }
         }
@@ -128,7 +129,7 @@ def Xform "FiveAges_S2"
 
         over "lift_joint"
         {
-            float state:linear:physics:position = 0
+            float state:linear:physics:position = 0.19
             float state:linear:physics:velocity = 0
         }
     }

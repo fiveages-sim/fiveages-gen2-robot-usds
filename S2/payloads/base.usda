@@ -75,7 +75,7 @@ def Xform "FiveAges_S2"
     {
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, 0, -0.017999976873397827)
+        double3 xformOp:translate = (0, 0, 0.1720000231266022)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
         def Xform "visuals" (
@@ -114,7 +114,7 @@ def Xform "FiveAges_S2"
     {
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, 0, 0.5290000438690186)
+        double3 xformOp:translate = (0, 0, 0.7190000438690186)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
         def Xform "visuals" (
@@ -149,7 +149,7 @@ def Xform "FiveAges_S2"
     {
         quatd xformOp:orient = (1, 0, 0, 0)
         double3 xformOp:scale = (1, 1, 1)
-        double3 xformOp:translate = (0, 0, 0.6450000405311584)
+        double3 xformOp:translate = (0, 0, 0.8350000405311584)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
         def Xform "visuals" (

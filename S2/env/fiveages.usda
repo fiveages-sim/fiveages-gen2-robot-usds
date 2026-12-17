@@ -50,6 +50,7 @@ def Xform "World"
         prepend payload = @../FiveAges_S2.usda@
         variants = {
             string ROS = "fiveages"
+            string Robot = "fiveages_s2"
         }
     )
     {
