@@ -54,7 +54,8 @@ def Xform "FiveAges_W2"
             {
                 over "ComputeOdometry"
                 {
-                    custom rel inputs:chassisPrim = </FiveAges_W2/base_link>
+                    # Match V2: bind chassis base_footprint to avoid W2/base_link +0.105m CoM lever-arm phantom vy.
+                    custom rel inputs:chassisPrim = </FiveAges_W2/Linkhou_S2/base_footprint>
                 }
             }
 

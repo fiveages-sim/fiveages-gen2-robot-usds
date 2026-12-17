@@ -88,7 +88,9 @@ def Xform "FiveAges_W2"
             {
                 over "ComputeOdometry"
                 {
-                    custom rel inputs:chassisPrim = </FiveAges_W2/base_link> (
+                    # Bind to chassis base_footprint (CoM x≈+0.010m), NOT W2/base_link (CoM x≈+0.105m):
+                    # IsaacComputeOdometry reports CoM linearVelocity, so base_link added +0.105*wz phantom vy on turns.
+                    custom rel inputs:chassisPrim = </FiveAges_W2/Linkhou_S2/base_footprint> (
                         customData = {
                             dictionary omni = {
                                 dictionary graph = {
